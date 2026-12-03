@@ -2,4 +2,4 @@ User-Agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://jonathanssewagudde.github.io/sitemap.xml
+Sitemap: https://jonathans-portfolio.github.io/sitemap.xml
