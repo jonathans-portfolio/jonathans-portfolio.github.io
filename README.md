@@ -1,6 +1,6 @@
 # Jonathan — Portfolio
 
-The portfolio of Jonathan Ssewagudde, a graphic and motion designer in Kampala. Live at **https://jonathanssewagudde.github.io**. The look is a clean "studio" style (see `docs/02c-redesign-studio.md`): black, grey and one forest-green accent, a real-time glossy 3D initial in the hero, big heavy type and rounded glass cards.
+The portfolio of Jonathan Ssewagudde, a graphic and motion designer in Kampala. Live at **https://jonathans-portfolio.github.io**. The look is a clean "studio" style (see `docs/02c-redesign-studio.md`): black, grey and one forest-green accent, a real-time glossy 3D initial in the hero, big heavy type and rounded glass cards.
 
 ## Publishing
 

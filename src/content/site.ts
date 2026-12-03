@@ -9,7 +9,7 @@ export const site = {
   description:
     "The portfolio of Jonathan, a graphic and motion designer: posters, campaigns, motion graphics and brand identity. 28 self-initiated projects, every image made in code.",
   email: "jonathanssewagudde@gmail.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jonathanssewagudde.github.io",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jonathans-portfolio.github.io",
   socials: [
     { label: "Behance", href: "https://www.behance.net/" },
     { label: "Instagram", href: "https://www.instagram.com/" },
