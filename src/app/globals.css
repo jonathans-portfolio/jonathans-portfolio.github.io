@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens · "Studio" (docs/02c, from Jonathan's 42 picks) ───────────────────────── */
+@theme {
+  /* token names kept from the first build so every page re-skins */
+  --color-plaster: #ededed; /* studio grey */
+  --color-plaster-deep: #e2e2e2;
+  --color-ink: #0b0b0c;
+  --color-graphite: #5e5e62;
+  --color-ultra: #15803d; /* the one accent: forest green */
+  --color-night: #0b0b0c; /* near-black for contrast sections */
+  --color-night-ink: #f2f2f2;
+  --color-card: #ffffff;
+
+  --font-display: var(--font-anybody), "Arial Black", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-sight: cubic-bezier(0.65, 0, 0.15, 1);
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  --step--1: clamp(0.74rem, 0.72rem + 0.1vw, 0.82rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem);
+  --step-3: clamp(2.1rem, 1.7rem + 1.8vw, 3.2rem);
+  --step-4: clamp(2.8rem, 2rem + 3.6vw, 5.2rem);
+  --step-display: clamp(3.4rem, 13vw, 15rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px; --s-12: 192px;
+
+  --gutter: clamp(16px, 2vw, 32px);
+  --margin: clamp(16px, 4vw, 64px);
+
+  --dur-quick: 160ms;
+  --dur-reveal: 520ms;
+  --dur-wipe: 900ms;
+
+  --iso: 30deg;
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-plaster);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  background: var(--color-plaster);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-ultra); color: var(--color-plaster); }
+
+:focus-visible {
+  outline: 2px solid var(--color-ultra);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ───────────────────────── Pavilion primitives ───────────────────────── */
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+
+.wall-text {
+  font-family: var(--font-sans);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+.prose-pavilion p + p { margin-top: 1em; }
+.prose-pavilion { text-wrap: pretty; }
+
+.shell {
+  padding-inline: var(--margin);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* 30° isometric hatch */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -60deg,
+    currentColor 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* dimension line: |———| */
+.dim {
+  position: relative;
+  height: 1px;
+  background: currentColor;
+}
+.dim::before,
+.dim::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: currentColor;
+}
+.dim::before { left: 0; }
+.dim::after { right: 0; }
+
+/* Alignment interaction: off-angle at rest, aligned on hover/focus */
+.align-on-hover {
+  transition: transform var(--dur-reveal) var(--ease-settle),
+    font-variation-settings var(--dur-reveal) var(--ease-settle);
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--color-ultra);
+  color: var(--color-plaster);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.skip-link:focus { top: 12px; }
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Grain for night rooms (procedural, no image request) */
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.12s !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+  }
+}
+
+/* font helpers usable inside SVG (presentation attributes can't read var()) */
+.f-display { font-family: var(--font-display); }
+.f-serif { font-family: var(--font-serif); }
+.f-mono { font-family: var(--font-mono); }
+
+/* ───────────────────────── Effects (see docs/MOTION-MAP.md) ───────────────────────── */
+/* Jelly scroll: scroll velocity knocks things off-angle at the pavilion's skew; they settle when you stop. */
+.jelly {
+  transform: skewY(calc(var(--vel, 0) * -0.09deg));
+  transform-origin: 50% 0%;
+}
+/* Hanging posters swing a little as you pass. */
+.swing {
+  rotate: calc(var(--tilt, 0deg) + var(--vel, 0) * 0.06deg);
+}
+.swing:hover,
+.swing:focus-visible,
+.group:hover > .swing,
+.group:focus-visible > .swing {
+  rotate: 0deg;
+}
+
+/* Light sweep: a specular glint crossing glass and metal. */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: sweep 5.5s var(--ease-sight) infinite;
+  animation-delay: 1.2s;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.light-sweep-text {
+  background: linear-gradient(100deg, currentColor 0%, currentColor 42%, #ffffff 50%, currentColor 58%, currentColor 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep-text 5.5s var(--ease-sight) infinite;
+}
+@keyframes sweep { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+@keyframes sweep-text { 0% { background-position: 100% 0; } 40%, 100% { background-position: 0% 0; } }
+
+/* Pop-in with overshoot: only inside playful worlds (City Mixtape, Soko), never in the pavilion's own chrome. */
+@keyframes pop-overshoot {
+  0% { opacity: 0; transform: scale(0.6) translateY(16px); }
+  70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-overshoot 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Glitch: radio interference in Liquid Signal only. */
+@keyframes glitch {
+  0% { transform: none; filter: none; clip-path: inset(0 0 0 0); }
+  15% { transform: translate(-6px, 2px); filter: drop-shadow(5px 0 #ff6fd8) drop-shadow(-5px 0 #9ad7ff); clip-path: inset(12% 0 58% 0); }
+  30% { transform: translate(5px, -2px); clip-path: inset(46% 0 22% 0); }
+  45% { transform: translate(-3px, 0); clip-path: inset(70% 0 6% 0); }
+  60% { transform: translate(4px, 1px); filter: drop-shadow(-4px 0 #ff6fd8) drop-shadow(4px 0 #9ad7ff); clip-path: inset(4% 0 80% 0); }
+  100% { transform: none; filter: none; clip-path: inset(0 0 0 0); }
+}
+.glitching { animation: glitch 320ms steps(1, end) 1; }
+
+/* Liquid transition: the title card melts into the signal (gooey threshold filter). */
+@keyframes melt { 0% { transform: translateY(0); } 100% { transform: translateY(110%); } }
+
+/* ───────────────────────── Studio primitives ───────────────────────── */
+/* site headings: clean, heavy, tight (the project worlds keep their own .display faces) */
+.headline {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+/* soft card surface (name kept from the earlier build so existing call sites re-skin) */
+.brut {
+  border: 1px solid rgba(11, 11, 15, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -22px rgba(11, 11, 20, 0.35);
+  transition: transform 260ms var(--ease-settle), box-shadow 260ms var(--ease-settle), background-color 200ms;
+}
+.brut-press:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 24px 50px -22px rgba(11, 11, 20, 0.45); }
+.brut-press:active { transform: translateY(1px) scale(0.98); }
+
+/* frosted glass */
+.glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 50px -28px rgba(11, 11, 20, 0.4);
+}
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* the studio sweep: soft light falling on a seamless backdrop */
+.studio {
+  background:
+    radial-gradient(70% 60% at 50% 38%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f4f4f4 0%, #e6e6e6 100%);
+}
+.studio-night {
+  background:
+    radial-gradient(60% 50% at 50% 20%, rgba(21, 128, 61, 0.24) 0%, rgba(21, 128, 61, 0) 70%),
+    linear-gradient(180deg, #121212 0%, #070707 100%);
+}
+
+.pill { border-radius: 999px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 900ms var(--ease-settle) both; }
+
+/* page arrival: a quick fade-up, no covering screen */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 420ms var(--ease-settle) both; }
+
+/* Forest green is too dark to read as text on black, so use a lighter green there. */
+.studio-night .text-ultra,
+.bg-night .text-ultra,
+.bg-ink .text-ultra,
+.glass-dark .text-ultra { color: #4ade80; }
